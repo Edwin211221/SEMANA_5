@@ -1,27 +1,254 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+:host {
+  display: block;
+  min-height: 100%;
+  color: #edf3fc;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.app-header,
+.app-footer {
+  box-shadow: none;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.app-header ion-toolbar,
+.app-footer ion-toolbar {
+  --background: #0b1422;
+  --color: #edf3fc;
+  --border-style: none;
+}
 
-  color: #8c8c8c;
+.app-header ion-toolbar {
+  min-height: 76px;
+  padding-inline: clamp(16px, 5vw, 48px);
+}
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.brand small {
+  display: block;
+  margin-top: 4px;
+  color: #8495ad;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #37506e;
+  border-radius: 12px;
+  color: #a8cbff;
+  font-size: 1.3rem;
+}
+
+.about-trigger {
+  --color: #b9c9df;
+  font-size: 0.84rem;
+  text-transform: none;
+}
+
+ion-content {
+  --background: #0b1422;
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: 34px 18px 42px;
+  background: radial-gradient(ellipse at 50% 42%, #182b43 0, #0b1422 68%);
+}
+
+.calculator-card {
+  width: min(100%, 416px);
+  padding: 28px;
+  border: 1px solid #273950;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #16253a, #111d2e 76%);
+  box-shadow: 0 28px 70px #02081180;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #8da5c2;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+h1,
+h2 {
   margin: 0;
+  color: #f4f7fc;
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
 
-#container a {
-  text-decoration: none;
+h1 {
+  font-size: 1.55rem;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #65d8ac;
+  box-shadow: 0 0 14px #65d8ac80;
+}
+
+.display {
+  display: flex;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 20px 2px 22px;
+}
+
+.operation-label {
+  min-height: 18px;
+  color: #8297b2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.display-value {
+  max-width: 100%;
+  overflow: hidden;
+  color: #f3f7fd;
+  font-size: clamp(2.6rem, 11vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 350;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.key {
+  height: 58px;
+  margin: 0;
+  --background: #eef3f9;
+  --border-radius: 15px;
+  --box-shadow: none;
+  --color: #17263a;
+  --padding-start: 0;
+  --padding-end: 0;
+  font-size: 1.16rem;
+  font-weight: 650;
+}
+
+.key--utility {
+  --background: #283a52;
+  --color: #d9e5f4;
+  font-size: 0.95rem;
+}
+
+.key--operator {
+  --background: #dce9fc;
+  --color: #1d4a84;
+}
+
+.key--power {
+  font-size: 0.9rem;
+}
+
+.key--equals {
+  --background: #8ab8ff;
+  --color: #0b2443;
+  font-size: 1.35rem;
+}
+
+.card-hint {
+  margin: 18px 0 0;
+  color: #8495ad;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.card-hint strong {
+  color: #d7e6fa;
+}
+
+.app-footer ion-toolbar {
+  min-height: 48px;
+  padding-inline: 18px;
+}
+
+.app-footer p {
+  margin: 0;
+  color: #71839a;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.about-content {
+  --background: #111d2e;
+  --color: #c3d0e0;
+}
+
+.about-content h2 {
+  margin-bottom: 14px;
+  font-size: 1.7rem;
+}
+
+.about-content p {
+  line-height: 1.6;
+}
+
+.requirements-list {
+  margin: 8px 0 22px;
+  padding-left: 22px;
+  color: #c3d0e0;
+  line-height: 1.65;
+}
+
+.implementation-note {
+  color: #e4edf9;
+}
+
+.designer {
+  margin-top: 28px;
+  color: #8da5c2;
+}
+
+.designer strong {
+  color: #e4edf9;
+}
+
+@media (max-width: 380px) {
+  .calculator-card {
+    padding: 21px 17px;
+  }
+
+  .keypad {
+    gap: 8px;
+  }
+
+  .key {
+    height: 54px;
+  }
 }
